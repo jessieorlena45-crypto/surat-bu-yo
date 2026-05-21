@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter for Bu Yo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #e0f2fe; /* Biru sangat muda */
+            --card-bg: #ffffff;
+            --text-main: #1e3a8a; /* Biru dongker */
+            --text-p: #334155;
+            --accent-color: #3b82f6; /* Biru terang */
+            --accent-dark: #2563eb;
+            --error-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bfdbfe 100%);
+            color: var(--text-p);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Latar Belakang Partikel Hati */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- SCREEN 1: KOTAK LOGIN & ANIMASI GEMBOK --- */
+        .login-wrapper {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(30, 58, 138, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.6s ease-in-out;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* Animasi Gembok */
+        .lock-container {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .lock-body {
+            width: 40px;
+            height: 30px;
+            background-color: var(--accent-color);
+            border-radius: 8px;
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lock-keyhole {
+            width: 8px;
+            height: 12px;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .lock-shackle {
+            width: 24px;
+            height: 24px;
+            border: 5px solid var(--accent-color);
+            border-bottom: none;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            position: absolute;
+            top: 6px;
+            left: 18px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            transform-origin: right;
+        }
+
+        /* State saat Terbuka */
+        .unlocked .lock-shackle {
+            transform: translateY(-10px) rotateY(180deg);
+        }
+
+        .login-wrapper h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 20px;
+            border: 2px solid #bae6fd;
+            border-radius: 30px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            letter-spacing: 4px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+            color: var(--text-main);
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 13px 35px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 12px;
+            display: none;
+            font-weight: 500;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .shake-animation {
+            animation: shake 0.4s ease-in-out;
+        }
+
+
+        /* --- SCREEN 2: ISI SURAT --- */
+        .letter-wrapper {
+            max-width: 650px;
+            width: 92%;
+            margin: 40px auto;
+            z-index: 10;
+            display: none;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.215, 0.610, 0.355, 1.000);
+        }
+
+        .letter-card {
+            background: var(--card-bg);
+            padding: 50px 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(30, 58, 138, 0.08);
+            position: relative;
+            border-top: 6px solid var(--accent-color);
+        }
+
+        .letter-content {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14.5px;
+            line-height: 1.8;
+            color: var(--text-p);
+            text-align: justify;
+        }
+
+        .letter-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            border-bottom: 1px dashed #bae6fd;
+            padding-bottom: 10px;
+        }
+
+        .letter-content p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .bible-verse {
+            margin: 35px 0;
+            padding: 20px;
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .verse-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .verse-ref {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-dark);
+            letter-spacing: 1px;
+        }
+
+        .letter-footer {
+            margin-top: 40px;
+            text-align: right;
+            border-top: 1px dashed #bae6fd;
+            padding-top: 20px;
+        }
+
+        .closing-text {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .sender-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            color: var(--accent-dark);
+            font-weight: bold;
+        }
+
+        /* --- KONTROL MUSIK --- */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.15);
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+            width: 50px;
+            height: 50px;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-control svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-color);
+        }
+
+        /* Mengubah ukuran menjadi 1px transparan agar bypass kebijakan autoplay browser */
+        .youtube-audio {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            border: 0;
+            opacity: 0;
+            pointer-events: none;
+            top: 0;
+            left: 0;
+        }
+
+        @media (max-width: 480px) {
+            .letter-card { padding: 35px 22px; }
+            .letter-header { font-size: 20px; }
+            .letter-content { font-size: 13.5px; line-height: 1.7; }
+            .verse-text { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efek Partikel Hati -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- KOTAK PASSWORD -->
+    <div class="login-wrapper" id="loginBox">
+        <!-- Animasi Gembok -->
+        <div class="lock-container" id="lockIcon">
+            <div class="lock-shackle"></div>
+            <div class="lock-body">
+                <div class="lock-keyhole"></div>
+            </div>
+        </div>
+
+        <h2>A Special Letter</h2>
+        <div class="hint">Hint: (tanggal & bulan ultah Bu Yo)</div>
+        <div class="input-group">
+            <input type="password" id="passwordInput" maxlength="4" placeholder="••••" autocomplete="off">
+            <div class="error-msg" id="errorMsg">Kodenya salah, coba ingat-ingat lagi ya!</div>
+        </div>
+        <button class="btn-submit" onclick="checkPassword()">Buka Surat</button>
+    </div>
+
+    <!-- ISI SURAT -->
+    <div class="letter-wrapper" id="letterBox">
+        <div class="letter-card">
+            <div class="letter-header">Untuk Bu Yo,</div>
+            
+            <div class="letter-content">
+                <p>Hai ibuuuuuu, thank you sooooooooo much for the past wonderful year yaa, buat apapun ituu, seeeemuanyaaa, Jesi sgt bertrima kasii sama Bu Yo. Jesi bersyukur banget sm Tuhan udh kasi Jesi kesempatan buat dpt Bu Yo sebagai guru Mat Lanjut sekaligus mentor Jesi di kelas 12 iniii. Awalnya yg uda sedi pol krn Jesi masuk kls IPS yg kaya gitu, rasanya suedih campur kepikirannya ada banget krn pasti bakal susah kerja bareng mereka. Siapa sangka mentor nya dapet guru Mat Lanjut, mentor yg banyak diingini sama anak2 kelas IPA yang lain. Trima kasih karena sudah masuk di kelas 12-10 ya Bu Yooo, trima kasi juga buat Tuhan karena udah naruh Bu Yo di 12-10, Jesi sgt sgt bertrima kasii. Trima kasi jugaa karena suda kuat ngajar mat lanjut di kelas yg super special ituu dengan sangat sabar dan baiiik skalii. Semogaa semua kebaikan Bu Yoo, nnti Tuhan yang balas yaa, dengan berlipat ganda dan di waktu yang tepat.</p>
+                
+                <p>Walopun mgkin kadang Bu Yo merasa menyesal, eneg, dan terpaksa ktemu Jesi wkakaka Tp thank you pol uda slalu respon Jesi dgn sgt positif dan baik sekali. Thank you buat nilai di rapot akhir nya, jujur kaget karena Jesi gatau kok bisa dapet nilai 100, tapi Jesi sgt bertrima kasi krn itu psti nggak lepas dr bantuan Bu Yo jugaa, yang slalu mau bantu Jesi pas lgi nggabisa Matematika dan ngga perna ngerendahin klo Jesi gabisa (walopun mgkin batin ya wkwkwk). Jesi seneengg bgt tiap waktunya pljrn Mat Lanjut, rasanya bnr2 pljrn itu aja yang Jesi bisa have fun ngejelaninnya. Bisa belajar sambil ngobrol, nggibah, ketawa2, tp materinya juga ttp bisa slesai dan paham. Trima kasi banyak ya Bu Yo.</p>
+                
+                <p>Dgn smua energi positif yang slalu Bu Yo bawa pas ngajar, slalu senyum, ceria, entah nggatau masalah apa yang lagi Bu Yo hadapi, Bu Yo slalu terlihat happy. Kadang Jesi bingung kok bisa ya Bu Yo ky gtu, entah apa yang udh Bu Yo lewati smpe bisa jadi ky skrg, tp Jesi kagum skali sm Bu Yo! Jesi ngga prna sekalipun liat Bu Yo sedih depan anak2 dlm setahun ini, pdhl psti ada aja masalah atau duka yang lgi dilalui. Trs cara Bu Yo respect sama semua orang di kelas, nggak peduli anaknya gimana, ngga peduli pertanyaannya apa, tp Bu Yo slalu mencoba ngehargain stiap anak yang tanya dan jawab. Entah Bu Yo jawab serius atau random, tp B Yo psti slalu respect. Ngga smua guru bisa kaya gitu dan itu juga salah satu hal yg buat Jesi kagum sama Bu Yo.</p>
+                
+                <p>Ttp jd guru yg baik yaa, ke smua siswa, dan tanpa beda²in apapun. Maapiinn klo Jesi masi kurang baik sama Bu Yo, atau ada salah kata ato perilakuu, maapin Jesi yaa. Bakal kangen punya guru kayak Bu Yo sekarang, kangen cerita2 nya di kelas, kangen diajarin, kangen nggibahnya jugaaa, itu nomer 1 wkwkw.</p>
+
+                <p>Smgat terus ngehadapin hidup yang dar der dor ini. Smangaat jadi istri, jadi ibu, & jadi guru yg baik yah. Jgn lupa jaga kesehatan diri jugaa, mnm vitamin, istirahat, dan jgn lupa bersyukur. Pastiin utk pikirin dan pentingin diri sendiri dulu baru orang lain.</p>
+                
+                <p>Kuat kuat ngajar di Petra yaah, Jesi bakal slalu doain yang terbaik buat Bu Yo. Slalu inget, bekerjalah seperti untuk Tuhan dan bukan untuk manusia. Apapun yang terjadi kedepannya, smga itu yang terbaik buat Bu Yo dari Tuhan. Slalu jadi Bu Yo yang Jesi kenal, yang baik, humble, lawak, atau mgkin suatu saat akan menjadi Bu Yo dengan versi yang lebih baik lagi. Jgn jadi asing, jgn sombong klo ktemu, and always be a kind person. Klo suatu saat nnti, mungkin Bu Yo mau ngomong atau butuh bantuan Jesi, bilang aja yaa, gausa sungkan2 dan gausa formal2 juga bahasanya, krn kyk bkn Bu Yo klo formal2 wkwkwk.</p>
+                
+                <p>Big respect to you! Thank you for everything!! And God Bless You always.</p>
+                
+                <div class="bible-verse">
+                    <div class="verse-text">"Janganlah kita jemu-jemu berbuat baik, karena apabila sudah datang waktunya, kita akan menuai, jika kita tidak menjadi lemah."</div>
+                    <div class="verse-ref">- Galatia 6:9</div>
+                </div>
+
+                <p>Makasih Bu Yo, buat semua energi positif yang Bu Yo bawa, buat ketawanya yang selalu nular, dan buat bukti nyata klo bljr itu bisa nyenengin kalau gurunya kayak Bu Yo.</p>
+            </div>
+            
+            <div class="letter-footer">
+                <div class="closing-text">With Love,</div>
+                <div class="sender-name">Jessie Orlena</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube Audio Player Iframe -->
+    <iframe id="youtube-player" class="youtube-audio" src="https://www.youtube.com/embed/N52n00tAjJg?enablejsapi=1&loop=1&playlist=N52n00tAjJg" allow="autoplay"></iframe>
+    
+    <!-- Tombol Musik -->
+    <div class="music-control" id="musicBtn" onclick="toggleMusic()">
+        <svg id="musicOnIcon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+    </div>
+
+    <script>
+        const correctPassword = "1903";
+        let musicPlaying = false;
+        
+        // Komunikasi dengan Youtube Iframe Player
+        const ytPlayer = document.getElementById('youtube-player').contentWindow;
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const loginBox = document.getElementById('loginBox');
+            const letterBox = document.getElementById('letterBox');
+            const errorMsg = document.getElementById('errorMsg');
+            const lockIcon = document.getElementById('lockIcon');
+
+            if (input === correctPassword) {
+                errorMsg.style.display = "none";
+                
+                // Memicu animasi gembok terbuka
+                lockIcon.classList.add('unlocked');
+                
+                setTimeout(() => {
+                    loginBox.style.opacity = "0";
+                    loginBox.style.transform = "scale(0.9)";
+                    
+                    setTimeout(() => {
+                        loginBox.style.display = "none";
+                        letterBox.style.display = "block";
+                        
+                        setTimeout(() => {
+                            letterBox.style.opacity = "1";
+                            letterBox.style.transform = "translateY(0)";
+                        }, 50);
+
+                        startParticles();
+                        playMusic();
+                    }, 400);
+                }, 600); // Jeda sebentar setelah gembok terbuka
+
+            } else {
+                loginBox.classList.add('shake-animation');
+                errorMsg.style.display = "block";
+                document.getElementById('passwordInput').value = "";
+                
+                setTimeout(() => {
+                    loginBox.classList.remove('shake-animation');
+                }, 400);
+            }
+        }
+
+        document.getElementById('passwordInput').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Kontrol Musik via YouTube API messages
+        function playMusic() {
+            ytPlayer.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            musicPlaying = true;
+            document.getElementById('musicBtn').style.display = 'flex';
+            document.getElementById('musicOnIcon').style.opacity = "1";
+        }
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                ytPlayer.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+                document.getElementById('musicOnIcon').style.opacity = "0.4";
+            } else {
+                ytPlayer.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+                document.getElementById('musicOnIcon').style.opacity = "1";
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        /* --- SCRIPT EFEK PARTIKEL HATI BIRU BERJATUHAN & MELAYANG --- */
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        let animationActive = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class HeartParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                // Mengatur variasi ukuran emoji hati biru
+                this.size = Math.random() * 14 + 10; 
+                // Kecepatan jatuh lambat nan anggun
+                this.speedY = Math.random() * 1.2 + 0.6;
+                // Efek melayang ke kanan/kiri (sinusoidal)
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.wobble = Math.random() * 2;
+                this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+                this.opacity = Math.random() * 0.5 + 0.4; // Biar soft transparan layaknya bu Elsa
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.wobble += this.wobbleSpeed;
+                this.x += this.speedX + Math.sin(this.wobble) * 0.3;
+
+                // Reset partikel jika sudah melewati bawah layar
+                if (this.y > canvas.height) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                    this.wobble = Math.random() * 2;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px serif`;
+                // Menggambar emoji hati biru langsung ke canvas
+                ctx.fillText("💙", this.x, this.y);
+                ctx.restore();
+            }
+        }
+
+        function startParticles() {
+            animationActive = true;
+            // Membuat 45 partikel gembira hati biru berjatuhan
+            for (let i = 0; i < 45; i++) {
+                particlesArray.push(new HeartParticle());
+            }
+            animate();
+        }
+
+        function animate() {
+            if (!animationActive) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
